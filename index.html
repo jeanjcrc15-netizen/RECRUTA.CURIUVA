@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RECRUTA VAGAS CURIÚVA REGIÃO</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+margin:0;
+
+background:
+linear-gradient(rgba(0,50,100,.85),rgba(0,50,100,.85)),
+url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-attachment:fixed;
+
+}
+
+
+header{
+
+background:white;
+padding:35px;
+text-align:center;
+box-shadow:0 4px 15px #0005;
+
+}
+
+
+header h1{
+
+color:#0d47a1;
+font-size:40px;
+
+}
+
+
+header p{
+
+font-size:18px;
+
+}
+
+
+
+.container{
+
+max-width:1100px;
+margin:auto;
+padding:20px;
+
+}
+
+
+
+.card{
+
+background:white;
+padding:25px;
+border-radius:15px;
+margin-bottom:25px;
+box-shadow:0 5px 20px #0004;
+
+}
+
+
+
+input,textarea{
+
+width:100%;
+padding:12px;
+margin:7px 0;
+border-radius:7px;
+border:1px solid #ccc;
+
+}
+
+
+
+textarea{
+
+height:130px;
+
+}
+
+
+
+button{
+
+padding:12px 20px;
+border:0;
+border-radius:8px;
+cursor:pointer;
+
+}
+
+
+
+.publicar{
+
+background:#198754;
+color:white;
+
+}
+
+
+
+.excluir{
+
+background:#dc3545;
+color:white;
+
+}
+
+
+
+.whatsapp{
+
+background:#25D366;
+color:white;
+text-decoration:none;
+padding:12px 18px;
+border-radius:8px;
+display:inline-block;
+margin-top:10px;
+
+}
+
+
+
+.vaga{
+
+background:#f5f8fc;
+padding:20px;
+margin-top:15px;
+border-left:6px solid #0d47a1;
+border-radius:10px;
+
+}
+
+
+
+footer{
+
+background:#0d47a1;
+color:white;
+padding:20px;
+text-align:center;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>RECRUTA VAGAS CURIÚVA REGIÃO</h1>
+
+<p>
+Portal de empregos • Empresas • Recrutadores • Oportunidades
+</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h2>📢 Cadastro de Vaga</h2>
+
+
+<input id="empresa" placeholder="Nome da Empresa">
+
+
+<input id="cargo" placeholder="Cargo da Vaga">
+
+
+<input id="cidade" placeholder="Cidade / Região">
+
+
+<input id="salario" placeholder="Salário">
+
+
+<input id="recrutador" placeholder="Nome do Recrutador">
+
+
+<input id="whatsapp" placeholder="WhatsApp do Recrutador (5543999999999)">
+
+
+
+<textarea id="descricao"
+placeholder="Descrição da vaga, requisitos e informações">
+</textarea>
+
+
+<input id="senha" type="password"
+placeholder="Crie uma senha para excluir sua vaga">
+
+
+<button class="publicar" onclick="cadastrar()">
+
+Publicar Vaga
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>💼 Vagas Disponíveis</h2>
+
+
+<div id="lista"></div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<footer>
+
+RECRUTA VAGAS CURIÚVA REGIÃO © 2026
+
+</footer>
+
+
+
+<script>
+
+
+let vagas =
+JSON.parse(localStorage.getItem("vagasRegiao")) || [];
+
+
+
+function cadastrar(){
+
+
+let vaga={
+
+empresa:empresa.value,
+
+cargo:cargo.value,
+
+cidade:cidade.value,
+
+salario:salario.value,
+
+recrutador:recrutador.value,
+
+whatsapp:whatsapp.value,
+
+descricao:descricao.value,
+
+senha:senha.value
+
+};
+
+
+
+if(vaga.cargo=="" || vaga.senha==""){
+
+alert("Preencha cargo e senha.");
+
+return;
+
+}
+
+
+
+vagas.push(vaga);
+
+
+
+localStorage.setItem(
+"vagasRegiao",
+JSON.stringify(vagas)
+);
+
+
+
+limpar();
+
+mostrar();
+
+
+}
+
+
+
+
+function limpar(){
+
+empresa.value="";
+cargo.value="";
+cidade.value="";
+salario.value="";
+recrutador.value="";
+whatsapp.value="";
+descricao.value="";
+senha.value="";
+
+}
+
+
+
+function excluir(i){
+
+
+let senhaInformada =
+prompt("Digite a senha criada no cadastro:");
+
+
+
+if(senhaInformada == vagas[i].senha){
+
+
+vagas.splice(i,1);
+
+
+
+localStorage.setItem(
+"vagasRegiao",
+JSON.stringify(vagas)
+);
+
+
+
+mostrar();
+
+
+
+alert("Vaga removida.");
+
+}else{
+
+alert("Senha incorreta.");
+
+}
+
+
+}
+
+
+
+
+function mostrar(){
+
+
+let html="";
+
+
+vagas.forEach((v,i)=>{
+
+
+let mensagem =
+encodeURIComponent(
+"Olá! Tenho interesse na vaga de "
++v.cargo+
+" anunciada no RECRUTA VAGAS CURIÚVA REGIÃO."
+);
+
+
+
+html+=`
+
+<div class="vaga">
+
+<h2>${v.cargo}</h2>
+
+<p><b>Empresa:</b> ${v.empresa}</p>
+
+<p><b>Cidade:</b> ${v.cidade}</p>
+
+<p><b>Salário:</b> ${v.salario}</p>
+
+<p><b>Recrutador:</b> ${v.recrutador}</p>
+
+<p>${v.descricao}</p>
+
+
+<a class="whatsapp"
+target="_blank"
+href="https://wa.me/${v.whatsapp}?text=${mensagem}">
+
+📱 Candidatar-se pelo WhatsApp
+
+</a>
+
+
+<br><br>
+
+
+<button class="excluir"
+onclick="excluir(${i})">
+
+Excluir minha vaga
+
+</button>
+
+
+</div>
+
+`;
+
+});
+
+
+
+if(vagas.length==0){
+
+html="<p>Nenhuma vaga cadastrada.</p>";
+
+}
+
+
+document.getElementById("lista").innerHTML=html;
+
+
+}
+
+
+
+mostrar();
+
+
+</script>
+
+
+</body>
+</html>
